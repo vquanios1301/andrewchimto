@@ -3874,6 +3874,15 @@ M.fn_686 = function(arg103)
 	fn_4569("PageButton.MouseButton1Click:Connect(function()", "for i,v in next, ControlList:GetChildren() do", "PageButton.MouseButton1Click:Connect(function()\n            selectPage(PageContainer)\n\t\t\t")
 	fn_4569("for _, page in ipairs(MainPage:GetChildren()) do", "if query ~= \"\" and firstPage", "")
 	arg103 = arg103:gsub("UIPage:JumpTo%(firstPage%)", "selectPage(firstPage)")
+	arg103 = arg103:gsub('%["Logo Image"%] = "rbxassetid://139680899478857"', '["Logo Image"] = "rbxassetid://123945424793919"')
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*168,%s*128,%s*255%s*%)', "Color3.fromRGB(45, 125, 255)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*229,%s*204,%s*255%s*%)', "Color3.fromRGB(110, 180, 255)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*170,%s*85,%s*255%s*%)', "Color3.fromRGB(45, 125, 255)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*200,%s*0,%s*255%s*%)', "Color3.fromRGB(25, 105, 235)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*170,%s*170,%s*255%s*%)', "Color3.fromRGB(100, 165, 255)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*160,%s*143,%s*255%s*%)', "Color3.fromRGB(75, 145, 255)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*45,%s*22,%s*67%s*%)', "Color3.fromRGB(15, 45, 105)")
+	arg103 = arg103:gsub('Color3%.fromRGB%(%s*179,%s*116,%s*255%s*%)', "Color3.fromRGB(75, 150, 255)")
 	fn_4569("UIPage.TweenTime = cache.UIColor[\"Tween Animation 1 Speed\"]", "UIListLayout:GetPropertyChangedSignal(\"AbsoluteContentSize\")", "UIPage.TweenTime = cache.UIColor[\"Tween Animation 1 Speed\"]\n    UIPage.ScrollWheelInputEnabled = false\n    UIPage.TouchInputEnabled = false\n    UIPage.GamepadInputEnabled = false\n\n    local function selectPage(page)\n        if not page or page.Parent ~= MainPage then return end\n        if UIPage.CurrentPage ~= page then UIPage:JumpTo(page) end\n    end\n\n    local function keepPageAligned()\n        local revision = 0\n        local function verify()\n            revision += 1\n            local request = revision\n            task.delay(UIPage.TweenTime, function()\n                if revision ~= request or not MainPage.Parent or UIPage.Parent ~= MainPage then return end\n                local page = UIPage.CurrentPage\n                if not page or not page.Visible or page.Parent ~= MainPage then return end\n                if (page.AbsolutePosition - MainPage.AbsolutePosition).Magnitude < 1 then return end\n                local animated = UIPage.Animated\n                UIPage.Animated = false\n                for _, other in ipairs(MainPage:GetChildren()) do\n                    if other:IsA(\"GuiObject\") and other ~= page then\n                        other.Visible = true\n                        UIPage:JumpTo(other)\n                        break\n                    end\n                end\n                UIPage:JumpTo(page)\n                UIPage.Animated = animated\n            end)\n        end\n        UIPage.Stopped:Connect(verify)\n        UIPage:GetPropertyChangedSignal(\"CurrentPage\"):Connect(verify)\n        MainPage:GetPropertyChangedSignal(\"AbsoluteSize\"):Connect(verify)\n        MainPage:GetPropertyChangedSignal(\"AbsolutePosition\"):Connect(verify)\n        local respawn = game:GetService(\"Players\").LocalPlayer.CharacterAdded:Connect(verify)\n        MainPage.Destroying:Once(function() respawn:Disconnect() end)\n        verify()\n    end\n    keepPageAligned()\n\n    ")
 	return arg103
 end
@@ -3892,13 +3901,13 @@ M.tbl2.uiLibrary = M.v126
 Main = M.tbl2.uiLibrary.CreateMain({Title = "AndrewDrake", Desc = ": Blox Fruits"})
 M.TweenService = game:GetService("TweenService")
 M.tbl25 = {
-	["Logo Image"] = M.tbl2.uiLibrary.LogoImage,
-	["Title Text Color"] = Color3.fromRGB(170, 85, 255),
+	["Logo Image"] = "rbxassetid://123945424793919",
+	["Title Text Color"] = Color3.fromRGB(45, 125, 255),
 	["GUI Text Color"] = Color3.fromRGB(235, 235, 230),
 	["Text Color"] = Color3.fromRGB(235, 235, 230),
-	["Background 3 Color"] = Color3.fromRGB(48, 48, 56),
+	["Background 3 Color"] = Color3.fromRGB(18, 32, 58),
 	["Search Icon Color"] = Color3.fromRGB(240, 240, 230),
-	["Search Icon Highlight Color"] = Color3.fromRGB(255, 206, 27),
+	["Search Icon Highlight Color"] = Color3.fromRGB(110, 180, 255),
 	["Tween Animation 1 Speed"] = 0.25,
 }
 M.fn_1422 = function(arg107)
@@ -4579,9 +4588,9 @@ SectionServer.CreateButton({Title = "Open Gui Server Browser (Low Player and Pin
 		ROW_HOVER = Color3.fromRGB(20, 22, 35),
 		ROW_TOP = Color3.fromRGB(10, 22, 34),
 		BORDER = Color3.fromRGB(28, 31, 48),
-		BORDER_HOV = Color3.fromRGB(0, 80, 120),
-		CYAN = Color3.fromRGB(0, 212, 255),
-		CYAN_DIM = Color3.fromRGB(0, 80, 120),
+		BORDER_HOV = Color3.fromRGB(25, 105, 235),
+		CYAN = Color3.fromRGB(45, 125, 255),
+		CYAN_DIM = Color3.fromRGB(15, 55, 125),
 		GREEN = Color3.fromRGB(0, 204, 102),
 		GREEN_GLOW = Color3.fromRGB(0, 255, 136),
 		AMBER = Color3.fromRGB(255, 170, 0),
@@ -6642,7 +6651,7 @@ ShowItemController.Toggle = function()
 						Border = Color3.fromRGB(52, 61, 82),
 						Text = Color3.fromRGB(239, 243, 255),
 						Muted = Color3.fromRGB(145, 157, 183),
-						Cyan = Color3.fromRGB(77, 211, 255),
+						Cyan = Color3.fromRGB(45, 125, 255),
 						Green = Color3.fromRGB(91, 231, 154),
 						Red = Color3.fromRGB(255, 104, 118),
 					}
