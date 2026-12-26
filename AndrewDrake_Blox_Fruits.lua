@@ -11,6 +11,33 @@
 -- The obfuscator's loader, integrity checks and key bookkeeping are left out.
 
 local M = {}
+
+-- Replace the remaining upstream notification title with AndrewDrake.
+task.spawn(function()
+	local Players = game:GetService("Players")
+	local CoreGui = game:GetService("CoreGui")
+	local function renameNotification(instance)
+		if instance:IsA("TextLabel") or instance:IsA("TextButton") or instance:IsA("TextBox") then
+			local ok, currentText = pcall(function()
+					return instance.Text
+				end)
+				if ok and type(currentText) == "string" and currentText:find("Teddy Hub Notification", 1, true) then
+					pcall(function()
+						instance.Text = currentText:gsub("Teddy Hub Notification", "AndrewDrake Notification")
+					end)
+				end
+		end
+	end
+	while task.wait(0.5) do
+		for _, root in ipairs({Players.LocalPlayer and Players.LocalPlayer:FindFirstChildOfClass("PlayerGui"), CoreGui}) do
+			if root then
+				for _, descendant in ipairs(root:GetDescendants()) do
+					renameNotification(descendant)
+				end
+			end
+		end
+	end
+end)
 if getgenv().LoadScript then
 	print("[AndrewDrake] Script is already running")
 	return
